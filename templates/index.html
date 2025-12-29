@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div class="calculator-container">
+        <!-- Main Calculator Panel -->
+        <div class="calculator-panel">
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="basic">Basic</button>
+                <button class="mode-btn" data-mode="scientific">Scientific</button>
+            </div>
+
+            <!-- Display Area -->
+            <div class="display-area">
+                <div id="expression" class="expression">0</div>
+                <div id="display" class="display">0</div>
+            </div>
+
+            <!-- Precision Control -->
+            <div class="precision-control">
+                <label for="precision-input">Precision:</label>
+                <input type="number" id="precision-input" min="0" max="15" value="10" />
+            </div>
+
+            <!-- Angle Mode Toggle (Scientific Only) -->
+            <div class="angle-toggle" style="display: none;" id="angle-toggle">
+                <button class="angle-btn active" data-angle="degree">°</button>
+                <button class="angle-btn" data-angle="radian">rad</button>
+            </div>
+
+            <!-- Button Grid -->
+            <div class="buttons-grid">
+                <!-- Row 1: Function buttons -->
+                <button class="btn-function" data-function="bracket-open">(</button>
+                <button class="btn-function" data-function="bracket-close">)</button>
+                <button class="btn-function" data-function="clear">C</button>
+                <button class="btn-function" data-function="backspace">⌫</button>
+
+                <!-- Row 2: Basic functions -->
+                <button class="btn-function" data-function="percent">%</button>
+                <button class="btn-function" data-unary="reciprocal">1/x</button>
+                <button class="btn-function" data-unary="square">x²</button>
+                <button class="btn-operator" data-operator="/">÷</button>
+
+                <!-- Row 3: Numbers 7-9 and multiply -->
+                <button class="btn-number" data-number="7">7</button>
+                <button class="btn-number" data-number="8">8</button>
+                <button class="btn-number" data-number="9">9</button>
+                <button class="btn-operator" data-operator="*">×</button>
+
+                <!-- Row 4: Numbers 4-6 and minus -->
+                <button class="btn-number" data-number="4">4</button>
+                <button class="btn-number" data-number="5">5</button>
+                <button class="btn-number" data-number="6">6</button>
+                <button class="btn-operator" data-operator="-">−</button>
+
+                <!-- Row 5: Numbers 1-3 and plus -->
+                <button class="btn-number" data-number="1">1</button>
+                <button class="btn-number" data-number="2">2</button>
+                <button class="btn-number" data-number="3">3</button>
+                <button class="btn-operator" data-operator="+">+</button>
+
+                <!-- Row 6: 0, decimal, and equals -->
+                <button class="btn-number btn-wide" data-number="0">0</button>
+                <button class="btn-function" data-function="dot">.</button>
+                <button id="btn-equals" class="btn-equals">=</button>
+            </div>
+
+            <!-- Scientific Mode Buttons -->
+            <div id="scientific-buttons" style="display: none;">
+                <div class="buttons-grid" style="margin-top: 10px;">
+                    <!-- Power and root operations -->
+                    <button class="btn-scientific" data-function="power">x^y</button>
+                    <button class="btn-scientific" data-unary="sqrt">√</button>
+                    <button class="btn-scientific" data-unary="cube">x³</button>
+                    <button class="btn-function" data-function="ans">ANS</button>
+
+                    <!-- Trigonometric functions -->
+                    <button class="btn-scientific" data-unary="sin">sin</button>
+                    <button class="btn-scientific" data-unary="cos">cos</button>
+                    <button class="btn-scientific" data-unary="tan">tan</button>
+                    <button class="btn-function" data-function="ce">CE</button>
+
+                    <!-- Logarithmic functions -->
+                    <button class="btn-scientific" data-unary="log">log</button>
+                    <button class="btn-scientific" data-unary="ln">ln</button>
+                    <button class="btn-scientific" data-unary="factorial">!</button>
+                    <button class="btn-function" data-function="negate">+/-</button>
+
+                    <!-- Constants -->
+                    <button class="btn-constant" data-constant="pi">π</button>
+                    <button class="btn-constant" data-constant="e">e</button>
+                    <button class="btn-operator" data-operator="^">^</button>
+                    <button class="btn-operator" data-operator="%">MOD</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Panel -->
+        <div id="history-panel" class="history-panel">
+            <div class="history-header">
+                <div class="history-title">History</div>
+                <button id="btn-history-clear" class="history-btn">Clear</button>
+            </div>
+
+            <div id="history-list" class="history-list"></div>
+
+            <!-- Memory Section -->
+            <div class="memory-section">
+                <div class="memory-title">Memory</div>
+                <div id="memory-value" class="memory-value">M = 0</div>
+                <div class="memory-buttons">
+                    <button id="btn-mc" class="memory-btn">MC</button>
+                    <button id="btn-mr" class="memory-btn">MR</button>
+                    <button id="btn-mplus" class="memory-btn">M+</button>
+                    <button id="btn-mminus" class="memory-btn">M-</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating History Toggle Button -->
+    <button id="btn-history-toggle" class="toggle-history-btn" title="Toggle History Panel">
+        📋
+    </button>
+
+    <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+</body>
+</html>
